@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Inner Citadel — Daily Stoic Practice</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --gold: #c8a45c;
+  --gold-light: #e2c882;
+  --gold-dim: #8a7038;
+  --bg-deep: #080808;
+  --bg: #0d0d0d;
+  --bg-card: #151515;
+  --bg-elevated: #1a1a1a;
+  --text: #d4cfc4;
+  --text-dim: #7a756b;
+  --text-bright: #eae5da;
+  --marble: #2a2722;
+  --border: #2a2621;
+  --success: #5c8a5c;
+  --caution: #8a7a3c;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Crimson Text', Georgia, serif;
+  background: var(--bg-deep);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.7;
+  font-size: 18px;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(200,164,92,0.03) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 100%, rgba(200,164,92,0.02) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Marble noise texture overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  opacity: 0.015;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+.screen {
+  display: none;
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  animation: fadeIn 0.8s ease;
+}
+.screen.active { display: flex; flex-direction: column; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeInSlow { from { opacity: 0; } to { opacity: 1; } }
+@keyframes breathe { 0%, 100% { transform: scale(1); opacity: 0.6; } 50% { transform: scale(1.15); opacity: 1; } }
+@keyframes pulseGold { 0%, 100% { box-shadow: 0 0 20px rgba(200,164,92,0.1); } 50% { box-shadow: 0 0 40px rgba(200,164,92,0.25); } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes expandLine { from { width: 0; } to { width: 60px; } }
+@keyframes countPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px 24px;
+  width: 100%;
+}
+
+h1 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 300;
+  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  color: var(--gold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+h2 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  color: var(--gold-light);
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+}
+
+h3 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 500;
+  font-size: 1.3rem;
+  color: var(--text-bright);
+  letter-spacing: 0.03em;
+}
+
+.divider {
+  width: 60px;
+  height: 1px;
+  background: var(--gold-dim);
+  margin: 24px 0;
+  animation: expandLine 1s ease forwards;
+}
+
+.divider-center { margin: 24px auto; }
+
+.subtitle {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--text-dim);
+  font-size: 1.15rem;
+  letter-spacing: 0.06em;
+}
+
+.btn {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 14px 36px;
+  border: 1px solid var(--gold-dim);
+  background: transparent;
+  color: var(--gold);
+  cursor: pointer;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gold);
+  transform: translateY(100%);
+  transition: transform 0.4s ease;
+  z-index: -1;
+}
+.btn:hover { color: var(--bg-deep); border-color: var(--gold); }
+.btn:hover::before { transform: translateY(0); }
+
+.btn-ghost {
+  border: none;
+  padding: 10px 20px;
+  color: var(--text-dim);
+  font-size: 0.95rem;
+}
+.btn-ghost:hover { color: var(--gold); background: transparent; }
+.btn-ghost::before { display: none; }
+
+.choice-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font-family: 'Crimson Text', Georgia, serif;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  padding: 20px 24px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.35s ease;
+  margin-bottom: 12px;
+}
+.choice-btn:hover {
+  border-color: var(--gold-dim);
+  background: var(--bg-elevated);
+  color: var(--text-bright);
+  padding-left: 30px;
+}
+.choice-btn.selected {
+  border-color: var(--gold);
+  background: rgba(200,164,92,0.08);
+  color: var(--gold-light);
+}
+.choice-btn.correct {
+  border-color: var(--success);
+  background: rgba(92,138,92,0.1);
+}
+.choice-btn.suboptimal {
+  border-color: var(--caution);
+  background: rgba(138,122,60,0.08);
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 32px;
+  margin: 20px 0;
+}
+
+.quote-block {
+  border-left: 2px solid var(--gold-dim);
+  padding: 20px 28px;
+  margin: 24px 0;
+  background: rgba(200,164,92,0.03);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--text-bright);
+  line-height: 1.8;
+}
+.quote-attr {
+  font-style: normal;
+  font-size: 0.9rem;
+  color: var(--gold-dim);
+  margin-top: 12px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: 0.05em;
+}
+
+.practice-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 30px 0;
+}
+@media (max-width: 600px) { .practice-grid { grid-template-columns: 1fr; } }
+
+.practice-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 28px 24px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+.practice-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: transform 0.4s ease;
+}
+.practice-card:hover {
+  border-color: var(--gold-dim);
+  transform: translateY(-2px);
+}
+.practice-card:hover::after { transform: scaleX(1); }
+
+.practice-card .num {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 2rem;
+  font-weight: 300;
+  color: var(--gold-dim);
+  line-height: 1;
+  margin-bottom: 12px;
+}
+.practice-card .label {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--text-bright);
+  margin-bottom: 8px;
+  letter-spacing: 0.03em;
+}
+.practice-card .desc {
+  font-size: 0.92rem;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+
+.practice-card.completed { border-color: var(--success); }
+.practice-card.completed .num { color: var(--success); }
+
+.progress-bar {
+  width: 100%;
+  height: 2px;
+  background: var(--border);
+  margin: 20px 0;
+  position: relative;
+}
+.progress-bar .fill {
+  height: 100%;
+  background: var(--gold);
+  transition: width 0.6s ease;
+}
+
+.step-indicator {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin: 20px 0;
+}
+.step-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border);
+  transition: all 0.3s ease;
+}
+.step-dot.active { background: var(--gold); transform: scale(1.3); }
+.step-dot.done { background: var(--gold-dim); }
+
+.breath-circle {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  border: 1px solid var(--gold-dim);
+  margin: 30px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.1rem;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  animation: breathe 8s ease-in-out infinite;
+}
+
+.virtue-meter {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+.virtue-badge {
+  text-align: center;
+  padding: 12px 16px;
+  min-width: 90px;
+}
+.virtue-badge .v-name {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 6px;
+}
+.virtue-badge .v-score {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.8rem;
+  font-weight: 300;
+  color: var(--gold);
+}
+
+.control-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin: 20px 0;
+}
+@media (max-width: 600px) { .control-columns { grid-template-columns: 1fr; } }
+.control-col {
+  padding: 20px;
+  border: 1px solid var(--border);
+  min-height: 120px;
+}
+.control-col h4 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.col-within h4 { color: var(--gold); }
+.col-beyond h4 { color: var(--text-dim); }
+.sorted-item {
+  padding: 8px 12px;
+  margin: 6px 0;
+  font-size: 0.95rem;
+  border-left: 2px solid var(--gold-dim);
+  background: rgba(200,164,92,0.04);
+  animation: slideUp 0.3s ease;
+}
+
+.zoom-stage {
+  text-align: center;
+  padding: 40px 20px;
+  animation: fadeIn 1.2s ease;
+}
+.zoom-stage .emoji {
+  font-size: 3rem;
+  margin-bottom: 16px;
+  display: block;
+}
+.zoom-stage p {
+  max-width: 480px;
+  margin: 0 auto;
+  color: var(--text);
+  line-height: 1.8;
+}
+
+.reflection-option {
+  display: inline-block;
+  padding: 10px 20px;
+  margin: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text);
+  cursor: pointer;
+  font-family: 'Crimson Text', Georgia, serif;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+.reflection-option:hover {
+  border-color: var(--gold-dim);
+  color: var(--text-bright);
+}
+.reflection-option.picked {
+  border-color: var(--gold);
+  background: rgba(200,164,92,0.1);
+  color: var(--gold-light);
+}
+
+.streak-display {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  margin: 16px 0;
+}
+.streak-num {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 2.4rem;
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+  animation: countPulse 2s ease infinite;
+}
+.streak-label {
+  font-size: 0.9rem;
+  color: var(--text-dim);
+}
+
+.footer-credit {
+  text-align: center;
+  padding: 40px 20px 30px;
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  border-top: 1px solid var(--border);
+  margin-top: 60px;
+}
+.footer-credit a {
+  color: var(--gold-dim);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.footer-credit a:hover { color: var(--gold); }
+
+.hidden { display: none !important; }
+.text-center { text-align: center; }
+.mt-1 { margin-top: 8px; }
+.mt-2 { margin-top: 16px; }
+.mt-3 { margin-top: 24px; }
+.mt-4 { margin-top: 32px; }
+.mb-2 { margin-bottom: 16px; }
+.mb-3 { margin-bottom: 24px; }
+.gap-2 { gap: 16px; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.fade-text { animation: fadeInSlow 1.5s ease; }
+
+.topnav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.topnav .brand {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+  cursor: pointer;
+  transition: color 0.3s;
+}
+.topnav .brand:hover { color: var(--gold); }
+
+.daily-date {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+}
+
+.commitment-bar {
+  width: 100%;
+  height: 4px;
+  background: var(--border);
+  margin: 30px 0 10px;
+  position: relative;
+  overflow: hidden;
+}
+.commitment-bar .fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold-dim), var(--gold), var(--gold-light));
+  transition: width 1s ease;
+}
+.commitment-label {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+  text-align: right;
+}
+
+.scenario-box {
+  background: var(--bg-elevated);
+  border-left: 3px solid var(--gold-dim);
+  padding: 24px 28px;
+  margin: 24px 0;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--text-bright);
+}
+
+.teaching-reveal {
+  animation: slideUp 0.6s ease;
+  padding: 24px;
+  background: rgba(200,164,92,0.05);
+  border: 1px solid var(--gold-dim);
+  margin-top: 20px;
+}
+.teaching-reveal h3 { color: var(--gold); margin-bottom: 12px; }
+
+.rating-row {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin: 16px 0;
+}
+.rating-btn {
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-dim);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.rating-btn:hover {
+  border-color: var(--gold-dim);
+  color: var(--gold);
+}
+.rating-btn.picked {
+  border-color: var(--gold);
+  background: rgba(200,164,92,0.15);
+  color: var(--gold-light);
+}
+
+/* Pillar decorations */
+.pillars {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.pillars::before, .pillars::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--border), transparent);
+}
+.pillars::before { left: 5%; }
+.pillars::after { right: 5%; }
+
+@media (max-width: 600px) {
+  .container { padding: 24px 16px; }
+  .card { padding: 24px 18px; }
+  .choice-btn { padding: 16px 18px; }
+  h1 { font-size: 2rem; }
+  .pillars { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="pillars"></div>
+
+<!-- ===================== SCREEN: WELCOME ===================== -->
+<div id="screen-welcome" class="screen active">
+  <div class="container" style="display:flex;flex-direction:column;justify-content:center;min-height:100vh;">
+    <div class="text-center fade-text">
+      <div class="subtitle mb-3">A Daily Practice in</div>
+      <h1 style="margin-bottom:8px;">The Inner Citadel</h1>
+      <div class="divider divider-center"></div>
+      <p class="mt-3" style="max-width:520px;margin-left:auto;margin-right:auto;color:var(--text);font-size:1.05rem;">
+        Within you is a fortress that no external force can breach. Not misfortune, not the opinions of others, not even death itself. The Stoics called it the <em>inner citadel</em>, the sovereign mind, trained through daily practice to meet reality with clarity, courage, and calm.
+      </p>
+      <p class="mt-3" style="max-width:520px;margin-left:auto;margin-right:auto;color:var(--text-dim);font-size:0.98rem;">
+        This is not a lecture. It is a practice. Each day you will train your mind through seven disciplines drawn from Marcus Aurelius, Epictetus, and Seneca. No typing is required. Simply choose, reflect, and commit.
+      </p>
+      <div class="mt-4">
+        <button class="btn" onclick="enterCitadel()">Enter the Citadel</button>
+      </div>
+      <div class="quote-block mt-4" style="max-width:480px;margin-left:auto;margin-right:auto;text-align:left;">
+        "You have power over your mind, not outside events. Realize this, and you will find strength."
+        <div class="quote-attr">Marcus Aurelius, Meditations</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SCREEN: DASHBOARD ===================== -->
+<div id="screen-dashboard" class="screen">
+  <div class="container">
+    <div class="topnav">
+      <div class="brand" onclick="showScreen('screen-welcome')">The Inner Citadel</div>
+      <div class="daily-date" id="daily-date"></div>
+    </div>
+
+    <div class="mb-3">
+      <h2>Today's Disciplines</h2>
+      <p class="subtitle mt-1">Choose a practice. Complete them in any order.</p>
+    </div>
+
+    <div class="streak-display">
+      <div class="streak-num" id="streak-count">0</div>
+      <div>
+        <div class="streak-label">practices completed today</div>
+        <div class="commitment-bar"><div class="fill" id="commitment-fill" style="width:0%"></div></div>
+        <div class="commitment-label" id="commitment-label">Your citadel awaits</div>
+      </div>
+    </div>
+
+    <div class="practice-grid" id="practice-grid"></div>
+
+    <div class="quote-block" id="dashboard-quote"></div>
+
+    <div class="footer-credit">
+      Conceptualized and developed by <a href="https://www.linkedin.com/in/beingbabu/" target="_blank" rel="noopener">Professor Babu George</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SCREEN: PRACTICE (generic container) ===================== -->
+<div id="screen-practice" class="screen">
+  <div class="container">
+    <div class="topnav">
+      <div class="brand" onclick="returnToDashboard()">The Inner Citadel</div>
+      <button class="btn-ghost" onclick="returnToDashboard()">Return</button>
+    </div>
+    <div id="practice-content"></div>
+    <div class="footer-credit">
+      Conceptualized and developed by <a href="https://www.linkedin.com/in/beingbabu/" target="_blank" rel="noopener">Professor Babu George</a>
+    </div>
+  </div>
+</div>
+
+<script>
+// ======================== STATE ========================
+const state = {
+  completed: new Set(),
+  virtues: { wisdom: 0, courage: 0, justice: 0, temperance: 0 },
+  totalPracticed: 0,
+};
+
+// ======================== DATA ========================
+const PRACTICES = [
+  { id: 'premeditatio', num: 'I', label: 'Dawn Meditation', desc: 'Prepare your mind for adversity before it arrives.' },
+  { id: 'dichotomy', num: 'II', label: 'The Dichotomy', desc: 'Separate what you control from what you cannot.' },
+  { id: 'virtue', num: 'III', label: 'Virtue Crucible', desc: 'Face a moral scenario and sharpen your character.' },
+  { id: 'memento', num: 'IV', label: 'Memento Mori', desc: 'Confront mortality. Clarify what truly matters.' },
+  { id: 'view', num: 'V', label: 'View from Above', desc: 'Gain cosmic perspective on your troubles.' },
+  { id: 'amor', num: 'VI', label: 'Amor Fati', desc: 'Transform misfortune into fuel for growth.' },
+  { id: 'evening', num: 'VII', label: 'Evening Audit', desc: "Examine your day through Seneca's three questions." },
+];
+
+const DAILY_QUOTES = [
+  { text: "The happiness of your life depends upon the quality of your thoughts.", attr: "Marcus Aurelius" },
+  { text: "We suffer more often in imagination than in reality.", attr: "Seneca" },
+  { text: "It is not what happens to you, but how you react to it that matters.", attr: "Epictetus" },
+  { text: "No person is free who is not master of himself.", attr: "Epictetus" },
+  { text: "He who fears death will never do anything worthy of a living man.", attr: "Seneca" },
+  { text: "The soul becomes dyed with the color of its thoughts.", attr: "Marcus Aurelius" },
+  { text: "Wealth consists not in having great possessions, but in having few wants.", attr: "Epictetus" },
+  { text: "If it is not right, do not do it; if it is not true, do not say it.", attr: "Marcus Aurelius" },
+  { text: "Difficulty shows what men are.", attr: "Epictetus" },
+  { text: "Begin at once to live, and count each separate day as a separate life.", attr: "Seneca" },
+  { text: "The best revenge is not to be like your enemy.", attr: "Marcus Aurelius" },
+  { text: "True happiness is to enjoy the present, without anxious dependence upon the future.", attr: "Seneca" },
+  { text: "First say to yourself what you would be; then do what you have to do.", attr: "Epictetus" },
+  { text: "He suffers more than necessary, who suffers before it is necessary.", attr: "Seneca" },
+];
+
+const PREMEDITATIO_SCENARIOS = [
+  {
+    situation: "You arrive at work to discover that a project you spent weeks on has been cancelled without warning. The decision was made above your head, and no one consulted you.",
+    choices: [
+      { text: "Remind yourself that the project's cancellation was never within your control, but the skills you built while working on it remain yours forever.", virtue: 'wisdom', quality: 'best' },
+      { text: "Channel your frustration into immediately seeking out whoever made the decision and demanding an explanation.", virtue: 'courage', quality: 'partial' },
+      { text: "Feel defeated and assume this means your contributions don't matter to the organization.", virtue: null, quality: 'reactive' },
+    ],
+    teaching: "Epictetus taught that we must distinguish between the product (which others control) and the process (which belongs to us). The cancelled project took nothing from you; the discipline, thought, and effort you invested are permanently woven into your character. A Stoic grieves no external loss that leaves the inner self untouched."
+  },
+  {
+    situation: "Someone you trusted deeply has spoken about you behind your back, spreading a version of events that makes you look foolish. Several friends now view you differently.",
+    choices: [
+      { text: "Recognize that others' opinions are their own projections, and your character is defined by your actions, not their interpretations.", virtue: 'wisdom', quality: 'best' },
+      { text: "Confront the person immediately with righteous anger, demanding they correct the record.", virtue: 'courage', quality: 'partial' },
+      { text: "Withdraw from all those people, concluding that trust is foolish and people are fundamentally unreliable.", virtue: null, quality: 'reactive' },
+    ],
+    teaching: "Marcus Aurelius reminded himself daily: \"How much more grievous are the consequences of anger than the causes of it.\" Reputation is an \"external,\" something we prefer but cannot command. The Stoic asks: did I actually do wrong? If yes, correct it. If no, then the story belongs to the storyteller, not to you. Your task is to remain the person you know yourself to be."
+  },
+  {
+    situation: "You wake up with a sudden, sharp pain in your body. It limits your movement, and you realize you may need to cancel plans you were looking forward to for weeks.",
+    choices: [
+      { text: "Accept the body's limitation without resentment, and use the unexpected stillness to practice an inner discipline you usually neglect.", virtue: 'temperance', quality: 'best' },
+      { text: "Push through the pain, attending your plans anyway, refusing to let the body dictate your life.", virtue: 'courage', quality: 'partial' },
+      { text: "Spiral into worry about what this pain might mean, imagining the worst medical scenarios.", virtue: null, quality: 'reactive' },
+    ],
+    teaching: "Seneca observed that the body is on loan to us, and its terms are not negotiable. Pain is a sensation; suffering is the story we attach to it. The Stoic does not fight the body's reality but asks: what virtue can I practice within these new constraints? Every limitation is a doorway to a different kind of strength."
+  },
+  {
+    situation: "You learn that someone far less qualified than you has received the promotion you worked years to earn. The decision seems transparently unfair.",
+    choices: [
+      { text: "Acknowledge the sting of injustice, then redirect your energy toward what remains in your power: your own continued excellence and integrity.", virtue: 'justice', quality: 'best' },
+      { text: "Publicly challenge the decision, making your case for why you deserved it more.", virtue: 'courage', quality: 'partial' },
+      { text: "Conclude that hard work is pointless and begin doing the bare minimum.", virtue: null, quality: 'reactive' },
+    ],
+    teaching: "Epictetus was blunt: \"Make the best use of what is in your power, and take the rest as it happens.\" The promotion was a preferred outcome, not a necessity for your flourishing. The Stoic measures success not by title or rank but by the question: did I act with excellence today? External rewards are welcome but unreliable; internal standards are the only ones you fully control."
+  },
+  {
+    situation: "A close family member is gravely ill, and the doctors offer no certainty about recovery. You feel helpless, unable to fix what matters most.",
+    choices: [
+      { text: "Sit with the grief without trying to escape it, then pour your energy into being fully present with this person in whatever time remains.", virtue: 'courage', quality: 'best' },
+      { text: "Frantically research every alternative treatment, convinced that enough effort will change the outcome.", virtue: null, quality: 'partial' },
+      { text: "Withdraw emotionally to protect yourself from the pain of potential loss.", virtue: null, quality: 'reactive' },
+    ],
+    teaching: "The Stoics did not teach emotional suppression. Marcus Aurelius wept. Seneca grieved. The discipline is not in refusing to feel but in refusing to let feeling override right action. You cannot control the illness, but you can control the quality of your presence. Being there, fully, without fleeing into false hope or premature grief, is the deepest act of love a Stoic can offer."
+  },
+  {
+    situation: "You discover that a financial investment you made has lost a significant portion of your savings. The loss is real and cannot be reversed.",
+    choices: [
+      { text: "Accept the loss as the cost of a decision made with the best information available at the time, and begin planning your next steps from where you actually stand.", virtue: 'wisdom', quality: 'best' },
+      { text: "Blame the advisor, the market, or anyone else involved, seeking someone to hold accountable.", virtue: null, quality: 'partial' },
+      { text: "Panic, lose sleep, and obsess over the number, replaying every decision that led here.", virtue: null, quality: 'reactive' },
+    ],
+    teaching: "Seneca, one of the wealthiest men in Rome, practiced imagining total financial ruin. Not because poverty is good, but because the fear of loss is worse than loss itself. Once the loss is real, the Stoic wastes no time on regret. The past is the most absolute \"external\" of all: not a single second of it is within your power. Your power begins now, in this moment, with this situation."
+  },
+];
+
+const DICHOTOMY_SCENARIOS = [
+  {
+    items: [
+      { text: "How I respond to criticism", within: true },
+      { text: "Whether others criticize me", within: false },
+      { text: "The effort I bring to my work", within: true },
+      { text: "Whether my work is recognized", within: false },
+      { text: "My daily habits and routines", within: true },
+      { text: "The economy and job market", within: false },
+    ]
+  },
+  {
+    items: [
+      { text: "My integrity in a negotiation", within: true },
+      { text: "Whether the other party acts fairly", within: false },
+      { text: "How I treat my body each day", within: true },
+      { text: "Whether illness strikes me", within: false },
+      { text: "The boundaries I set with others", within: true },
+      { text: "How others react to my boundaries", within: false },
+    ]
+  },
+  {
+    items: [
+      { text: "The quality of attention I give loved ones", within: true },
+      { text: "Whether loved ones appreciate my effort", within: false },
+      { text: "My attitude when plans fall apart", within: true },
+      { text: "The weather on my wedding day", within: false },
+      { text: "Whether I speak truthfully", within: true },
+      { text: "Whether the truth is popular", within: false },
+    ]
+  },
+];
+
+const VIRTUE_SCENARIOS = [
+  {
+    situation: "You overhear a colleague being mocked behind their back by a group of people whose approval you value. The colleague is not present to defend themselves. Joining the mockery would solidify your standing with this group.",
+    choices: [
+      { text: "Quietly steer the conversation elsewhere without making a scene, then check in on the colleague later.", virtue: 'justice', quality: 'good' },
+      { text: "Speak up directly, saying you don't think this is fair, even knowing it may cost you socially.", virtue: 'courage', quality: 'best' },
+      { text: "Say nothing but resolve not to participate. Silence is not endorsement.", virtue: 'temperance', quality: 'partial' },
+      { text: "Laugh along. You can make it up to the colleague another time.", virtue: null, quality: 'reactive' },
+    ],
+    teaching: "Justice, for the Stoics, is the highest social virtue. Marcus Aurelius wrote: \"What injures the hive injures the bee.\" Silence in the face of cruelty is understandable, but the Stoic aspires to something harder: the willingness to stand apart from the crowd when the crowd is wrong. This is not about moral superiority. It is about refusing to let the desire for approval override your commitment to right action."
+  },
+  {
+    situation: "You have the opportunity to take credit for an idea that was originally suggested by someone junior to you. No one would ever know, and the credit would significantly benefit your career.",
+    choices: [
+      { text: "Give full credit to the person who originated the idea, publicly and clearly.", virtue: 'justice', quality: 'best' },
+      { text: "Present it as a collaborative effort, splitting credit equally.", virtue: 'wisdom', quality: 'good' },
+      { text: "Take the credit but privately mentor the junior person to compensate.", virtue: 'temperance', quality: 'partial' },
+      { text: "Take the credit. Business is competitive, and everyone does this.", virtue: null, quality: 'reactive' },
+    ],
+    teaching: "Epictetus taught that your character is the only thing that is truly yours. Career advancement built on stolen credit is building on sand. The Stoic understands that integrity has compound interest: the person you become through honest action is worth more than any single opportunity gained through deception. And the junior person's trust, once earned, becomes a form of wealth no title can match."
+  },
+  {
+    situation: "After a long, exhausting day, your partner says something that irritates you. It is a small thing, but you are depleted, and you feel a sharp retort forming on your tongue.",
+    choices: [
+      { text: "Pause. Take a breath. Respond with calm honesty: \"I'm worn out right now. Can we talk about this when I have more to give?\"", virtue: 'temperance', quality: 'best' },
+      { text: "Say the sharp thing, but immediately apologize and explain that you're tired.", virtue: 'courage', quality: 'partial' },
+      { text: "Suppress it entirely, saying nothing, but withdraw emotionally for the rest of the evening.", virtue: null, quality: 'partial' },
+      { text: "Let the retort fly. They should know better than to provoke you when you're tired.", virtue: null, quality: 'reactive' },
+    ],
+    teaching: "Seneca wrote extensively on anger, calling it \"a short madness.\" The Stoic practice of the \"pause\" is not suppression; it is mastery. You are not denying the irritation. You are choosing not to let a momentary impulse damage something you have built over years. Temperance is the discipline of the gap between stimulus and response, the space where your freedom actually lives."
+  },
+  {
+    situation: "A friend asks for your honest opinion on a major life decision they have already made. You believe it is a serious mistake, but they seem genuinely happy and are looking for validation.",
+    choices: [
+      { text: "Share your honest concerns with kindness, framing them as your perspective rather than absolute truth, and affirm your support regardless of their choice.", virtue: 'wisdom', quality: 'best' },
+      { text: "Tell them the unvarnished truth. Real friends don't sugarcoat.", virtue: 'courage', quality: 'good' },
+      { text: "Say only positive things. The decision is made; there is no point in creating doubt now.", virtue: 'temperance', quality: 'partial' },
+      { text: "Avoid the question entirely, changing the subject to something safer.", virtue: null, quality: 'reactive' },
+    ],
+    teaching: "Wisdom, the first Stoic virtue, requires knowing not just what is true but when and how truth serves the good. A surgeon does not operate without anesthesia. Honest counsel delivered without care is not wisdom; it is self-indulgence. The wise friend tells the truth, but wraps it in enough respect that it can actually be heard."
+  },
+];
+
+const MEMENTO_STEPS = [
+  { text: "Close your eyes for a moment if you can. Consider this: every person you passed on the street today is, like you, moving toward the same destination. Every empire, fortune, and legacy will one day be dust." },
+  { text: "Marcus Aurelius, the most powerful man in the world, wrote to himself each morning: \"You could leave life right now. Let that determine what you do and say and think.\" He did not write this to create fear. He wrote it to create clarity." },
+  { text: "Think of one thing you have been postponing, some conversation left unfinished, some kindness left unexpressed, some truth left unspoken. Why have you been waiting?" },
+  { text: "Seneca asked: \"Why do you assume you have an abundance of time?\" The Stoic does not live in dread. The Stoic lives in urgency. Not frantic urgency, but the quiet urgency of someone who understands that this very hour is not guaranteed." },
+  { text: "Right now, choose one action you will take today because you have remembered that your time is finite. Not tomorrow. Not eventually. Today. Hold that action in your mind." },
+  { text: "This is the gift of memento mori. It does not darken life. It illuminates it. When you stop assuming tomorrow is guaranteed, today becomes sacred." },
+];
+
+const VIEW_STAGES = [
+  { icon: "🪑", title: "Your Room", text: "Begin here. Notice the space around you: the chair, the walls, the objects that define your daily life. These feel large, solid, permanent. Your worries seem to fill this room entirely." },
+  { icon: "🏙️", title: "Your City", text: "Pull back. See the city around you, thousands of rooms like yours, each containing a person who believes their problems are the center of everything. You are one story among millions unfolding right now." },
+  { icon: "🌍", title: "The Earth", text: "Pull further. The planet turns slowly in the void. Seven billion dramas, each urgent to its protagonist. From here, your crisis and your neighbor's crisis and a stranger's crisis on the other side of the world are equally small, equally tender, equally human." },
+  { icon: "🌌", title: "The Cosmos", text: "Now see it all. Billions of galaxies. Trillions of stars. A universe so vast that the human mind cannot hold it. And yet, here you are, conscious, aware, able to choose how you respond to this one brief life. That is not insignificance. That is astonishing." },
+  { icon: "🪑", title: "Return", text: "Come back to your room. The chair. The walls. Nothing has changed, but something has shifted. The problem is the same size. You are larger. Marcus Aurelius practiced this daily, reminding himself that the vastness of time and space makes petty grievances absurd, and makes every act of virtue radiant." },
+];
+
+const AMOR_FATI_SCENARIOS = [
+  {
+    misfortune: "You have been laid off from a job you held for years. The income, the identity, the daily structure: all gone overnight.",
+    reframes: [
+      { text: "This forced pause is the first real opportunity I have had in years to ask what I actually want, rather than defaulting to what I already had.", quality: 'deep' },
+      { text: "Losing this job will build resilience that no comfortable employment could ever teach.", quality: 'good' },
+      { text: "It could be worse. At least I have savings.", quality: 'surface' },
+    ],
+    teaching: "Amor fati means \"love of fate,\" not mere acceptance. Nietzsche borrowed it from the Stoics and intensified it: wish for nothing to be different, not even your suffering. The Stoic does not say \"I'll survive this\" but \"this is exactly the material I need for the next version of who I am becoming.\" Epictetus was a slave. Marcus Aurelius lost children. Seneca was exiled. Each one took the raw stone of misfortune and carved something the world still admires."
+  },
+  {
+    misfortune: "A relationship you invested deeply in has ended. The other person chose to leave, and you had no say in the matter.",
+    reframes: [
+      { text: "This grief is proof that I am capable of deep love. That capacity is mine to keep. The relationship was a chapter, not the entire book.", quality: 'deep' },
+      { text: "Endings reveal truths that continuity hides. I will learn things about myself now that comfort would have concealed.", quality: 'good' },
+      { text: "I'll find someone better eventually.", quality: 'surface' },
+    ],
+    teaching: "Epictetus taught a startling practice: when kissing your child goodnight, whisper to yourself, \"Tomorrow you may die.\" Not cruelty, clarity. The Stoic loves fully, without the delusion of permanence. When loss arrives, the Stoic does not say \"this should not have happened\" but \"I was given a gift for a time, and now the gift has been returned.\" Grief is natural. Bitterness is optional."
+  },
+  {
+    misfortune: "You have been publicly humiliated: a failure at work witnessed by everyone, or a mistake broadcast widely. Your reputation has taken a visible hit.",
+    reframes: [
+      { text: "This moment has stripped away the performance of competence and left me with something more useful: the chance to rebuild from honesty rather than image.", quality: 'deep' },
+      { text: "Everyone who witnessed this has failed too. Most will forget within weeks. The only person still replaying it will be me, and I can choose to stop.", quality: 'good' },
+      { text: "At least people will see I'm human.", quality: 'surface' },
+    ],
+    teaching: "Cato the Younger deliberately wore unfashionable clothing to train himself against the fear of social judgment. The Stoics understood that reputation is a chain disguised as a crown. Every public failure is an opportunity to discover whether your self-worth is anchored in something deeper than applause. If it is, the failure will sting but not shatter. If it is not, now you know what to build."
+  },
+];
+
+const EVENING_QUESTIONS = [
+  {
+    question: "Where did I act with virtue today?",
+    options: [
+      "I spoke a truth that was uncomfortable but necessary.",
+      "I remained patient when I wanted to react.",
+      "I helped someone without expecting anything in return.",
+      "I held to a commitment even when it was inconvenient.",
+      "I chose the harder right over the easier wrong.",
+      "I am still searching; today was difficult.",
+    ]
+  },
+  {
+    question: "Where did I fall short of the person I am becoming?",
+    options: [
+      "I let anger or irritation control my words.",
+      "I avoided something I knew I should face.",
+      "I sought approval at the cost of my integrity.",
+      "I wasted time on what does not matter.",
+      "I treated someone with less respect than they deserved.",
+      "I was honest with myself; today I held the line.",
+    ]
+  },
+  {
+    question: "What did today teach me that I must carry forward?",
+    options: [
+      "That my reactions are still the frontier of my growth.",
+      "That discomfort is the texture of progress.",
+      "That I am stronger than the story I tell about myself.",
+      "That what I control is small, but it is enough.",
+      "That presence matters more than productivity.",
+      "That every day is a fresh chance to practice.",
+    ]
+  }
+];
+
+// ======================== HELPERS ========================
+function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function shuffle(arr) { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function formatDate() {
+  const d = new Date();
+  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  return `${days[d.getDay()]}, ${months[d.getMonth()]} ${d.getDate()}`;
+}
+
+function updateDashboard() {
+  document.getElementById('daily-date').textContent = formatDate();
+  document.getElementById('streak-count').textContent = state.completed.size;
+  const pct = Math.round((state.completed.size / 7) * 100);
+  document.getElementById('commitment-fill').style.width = pct + '%';
+  const labels = [
+    'Your citadel awaits',
+    'The foundation stirs',
+    'Walls rising',
+    'Gaining strength',
+    'The citadel takes shape',
+    'Nearly fortified',
+    'Formidable',
+    'The citadel stands complete'
+  ];
+  document.getElementById('commitment-label').textContent = labels[state.completed.size] || labels[7];
+
+  const grid = document.getElementById('practice-grid');
+  grid.innerHTML = '';
+  PRACTICES.forEach(p => {
+    const done = state.completed.has(p.id);
+    const card = document.createElement('div');
+    card.className = 'practice-card' + (done ? ' completed' : '');
+    card.innerHTML = `<div class="num">${p.num}</div><div class="label">${p.label}</div><div class="desc">${p.desc}</div>`;
+    card.onclick = () => startPractice(p.id);
+    grid.appendChild(card);
+  });
+
+  const q = pick(DAILY_QUOTES);
+  document.getElementById('dashboard-quote').innerHTML = `"${q.text}"<div class="quote-attr">${q.attr}</div>`;
+}
+
+function markComplete(id) {
+  state.completed.add(id);
+  state.totalPracticed++;
+}
+
+function returnToDashboard() {
+  updateDashboard();
+  showScreen('screen-dashboard');
+}
+
+function enterCitadel() {
+  updateDashboard();
+  showScreen('screen-dashboard');
+}
+
+// ======================== PRACTICE ROUTER ========================
+function startPractice(id) {
+  const el = document.getElementById('practice-content');
+  el.innerHTML = '';
+  switch(id) {
+    case 'premeditatio': renderPremeditatio(el); break;
+    case 'dichotomy': renderDichotomy(el); break;
+    case 'virtue': renderVirtue(el); break;
+    case 'memento': renderMemento(el); break;
+    case 'view': renderView(el); break;
+    case 'amor': renderAmor(el); break;
+    case 'evening': renderEvening(el); break;
+  }
+  showScreen('screen-practice');
+}
+
+// ======================== I. PREMEDITATIO MALORUM ========================
+function renderPremeditatio(el) {
+  const scenario = pick(PREMEDITATIO_SCENARIOS);
+  const shuffled = shuffle(scenario.choices);
+  let answered = false;
+
+  el.innerHTML = `
+    <h2>Dawn Meditation</h2>
+    <div class="subtitle">Premeditatio Malorum</div>
+    <div class="divider"></div>
+    <p>Each morning, the Stoic imagines the adversities the day may bring, not to create anxiety, but to inoculate the mind. When difficulty arrives, it meets a mind that has already rehearsed its response.</p>
+    <p class="mt-2" style="color:var(--text-dim);">Read the scenario below. Then choose the response most aligned with Stoic wisdom.</p>
+    <div class="scenario-box">${scenario.situation}</div>
+    <div id="prem-choices"></div>
+    <div id="prem-teaching" class="hidden"></div>
+    <div id="prem-continue" class="hidden mt-3 text-center">
+      <button class="btn" onclick="markComplete('premeditatio');returnToDashboard();">Return to the Citadel</button>
+    </div>
+  `;
+
+  const choicesEl = document.getElementById('prem-choices');
+  shuffled.forEach((c, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'choice-btn';
+    btn.textContent = c.text;
+    btn.onclick = () => {
+      if (answered) return;
+      answered = true;
+      choicesEl.querySelectorAll('.choice-btn').forEach(b => {
+        const choice = shuffled[Array.from(choicesEl.children).indexOf(b)];
+        if (choice.quality === 'best') b.classList.add('correct');
+        else if (choice.quality === 'partial') b.classList.add('suboptimal');
+      });
+      btn.classList.add('selected');
+      if (c.virtue) state.virtues[c.virtue]++;
+
+      const qualityLabels = { best: 'The Stoic Path', partial: 'A Step on the Way', reactive: 'The Unexamined Response' };
+      const teachEl = document.getElementById('prem-teaching');
+      teachEl.className = 'teaching-reveal';
+      teachEl.innerHTML = `
+        <h3>${qualityLabels[c.quality] || 'Reflect'}</h3>
+        <p>${scenario.teaching}</p>
+      `;
+      document.getElementById('prem-continue').classList.remove('hidden');
+    };
+    choicesEl.appendChild(btn);
+  });
+}
+
+// ======================== II. DICHOTOMY OF CONTROL ========================
+function renderDichotomy(el) {
+  const scenario = pick(DICHOTOMY_SCENARIOS);
+  const items = shuffle(scenario.items);
+  let currentIdx = 0;
+
+  el.innerHTML = `
+    <h2>The Dichotomy</h2>
+    <div class="subtitle">The Discipline of Desire</div>
+    <div class="divider"></div>
+    <p>Epictetus taught that the root of all suffering is the confusion between what we can and cannot control. This exercise trains the eye to see the boundary clearly.</p>
+    <p class="mt-2" style="color:var(--text-dim);">For each item, decide: is this within your control, or beyond it?</p>
+    <div class="progress-bar"><div class="fill" id="dich-progress" style="width:0%"></div></div>
+    <div id="dich-item" class="scenario-box text-center" style="min-height:60px;"></div>
+    <div class="control-columns mt-2" style="display:flex;gap:12px;justify-content:center;">
+      <button class="btn" id="btn-within" style="flex:1;max-width:200px;">Within My Control</button>
+      <button class="btn" id="btn-beyond" style="flex:1;max-width:200px;">Beyond It</button>
+    </div>
+    <div class="control-columns mt-3">
+      <div class="control-col col-within"><h4>Within My Control</h4><div id="col-within-items"></div></div>
+      <div class="control-col col-beyond"><h4>Beyond My Control</h4><div id="col-beyond-items"></div></div>
+    </div>
+    <div id="dich-result" class="hidden"></div>
+    <div id="dich-continue" class="hidden mt-3 text-center">
+      <button class="btn" onclick="markComplete('dichotomy');returnToDashboard();">Return to the Citadel</button>
+    </div>
+  `;
+
+  let correct = 0;
+  function showItem() {
+    if (currentIdx >= items.length) {
+      document.getElementById('dich-item').innerHTML = '<em style="color:var(--text-dim);">Complete</em>';
+      document.getElementById('btn-within').style.display = 'none';
+      document.getElementById('btn-beyond').style.display = 'none';
+      const resultEl = document.getElementById('dich-result');
+      resultEl.className = 'teaching-reveal';
+      resultEl.innerHTML = `
+        <h3>${correct === items.length ? 'Perfect Clarity' : correct >= items.length - 1 ? 'Nearly There' : 'Keep Practicing'}</h3>
+        <p>You correctly sorted ${correct} of ${items.length} items. ${correct === items.length ? 'Your eye for the dichotomy is sharp. Epictetus would be pleased.' : 'The dichotomy of control is simple to state, difficult to internalize. Return to this practice. Each time, the boundary becomes clearer.'}</p>
+        <div class="quote-block mt-2">"Make the best use of what is in your power, and take the rest as it happens."<div class="quote-attr">Epictetus, Discourses</div></div>
+      `;
+      document.getElementById('dich-continue').classList.remove('hidden');
+      return;
+    }
+    document.getElementById('dich-item').textContent = items[currentIdx].text;
+    document.getElementById('dich-progress').style.width = ((currentIdx / items.length) * 100) + '%';
+  }
+
+  function handleChoice(userSaidWithin) {
+    if (currentIdx >= items.length) return;
+    const item = items[currentIdx];
+    const isCorrect = item.within === userSaidWithin;
+    if (isCorrect) correct++;
+
+    const col = item.within ? 'col-within-items' : 'col-beyond-items';
+    const div = document.createElement('div');
+    div.className = 'sorted-item';
+    div.textContent = item.text;
+    if (!isCorrect) div.style.borderLeftColor = '#8a3c3c';
+    document.getElementById(col).appendChild(div);
+
+    currentIdx++;
+    showItem();
+  }
+
+  document.getElementById('btn-within').onclick = () => handleChoice(true);
+  document.getElementById('btn-beyond').onclick = () => handleChoice(false);
+  showItem();
+}
+
+// ======================== III. VIRTUE CRUCIBLE ========================
+function renderVirtue(el) {
+  const scenario = pick(VIRTUE_SCENARIOS);
+  const shuffled = shuffle(scenario.choices);
+  let answered = false;
+
+  el.innerHTML = `
+    <h2>Virtue Crucible</h2>
+    <div class="subtitle">The Four Cardinal Virtues</div>
+    <div class="divider"></div>
+    <p>The Stoics held that virtue is the sole good: wisdom (knowing what is true), courage (acting despite fear), justice (giving others their due), and temperance (mastering impulse). Every situation is a forge for one or more of these.</p>
+    <div class="virtue-meter">
+      <div class="virtue-badge"><div class="v-name">Wisdom</div><div class="v-score">${state.virtues.wisdom}</div></div>
+      <div class="virtue-badge"><div class="v-name">Courage</div><div class="v-score">${state.virtues.courage}</div></div>
+      <div class="virtue-badge"><div class="v-name">Justice</div><div class="v-score">${state.virtues.justice}</div></div>
+      <div class="virtue-badge"><div class="v-name">Temperance</div><div class="v-score">${state.virtues.temperance}</div></div>
+    </div>
+    <div class="scenario-box">${scenario.situation}</div>
+    <div id="virtue-choices"></div>
+    <div id="virtue-teaching" class="hidden"></div>
+    <div id="virtue-continue" class="hidden mt-3 text-center">
+      <button class="btn" onclick="markComplete('virtue');returnToDashboard();">Return to the Citadel</button>
+    </div>
+  `;
+
+  const choicesEl = document.getElementById('virtue-choices');
+  shuffled.forEach(c => {
+    const btn = document.createElement('button');
+    btn.className = 'choice-btn';
+    btn.textContent = c.text;
+    btn.onclick = () => {
+      if (answered) return;
+      answered = true;
+      choicesEl.querySelectorAll('.choice-btn').forEach((b, idx) => {
+        const ch = shuffled[idx];
+        if (ch.quality === 'best') b.classList.add('correct');
+        else if (ch.quality === 'good') b.classList.add('suboptimal');
+      });
+      btn.classList.add('selected');
+      if (c.virtue) state.virtues[c.virtue]++;
+
+      const virtueNames = { wisdom: 'Wisdom (Sophia)', courage: 'Courage (Andreia)', justice: 'Justice (Dikaiosyne)', temperance: 'Temperance (Sophrosyne)' };
+      const teachEl = document.getElementById('virtue-teaching');
+      teachEl.className = 'teaching-reveal';
+      teachEl.innerHTML = `
+        <h3>${c.virtue ? 'Virtue Exercised: ' + virtueNames[c.virtue] : 'Reflect on This'}</h3>
+        <p>${scenario.teaching}</p>
+      `;
+      document.getElementById('virtue-continue').classList.remove('hidden');
+    };
+    choicesEl.appendChild(btn);
+  });
+}
+
+// ======================== IV. MEMENTO MORI ========================
+function renderMemento(el) {
+  let stepIdx = 0;
+  el.innerHTML = `
+    <h2>Memento Mori</h2>
+    <div class="subtitle">Remember, You Will Die</div>
+    <div class="divider"></div>
+    <div class="breath-circle" id="breath-label">Breathe</div>
+    <div class="step-indicator" id="memento-dots"></div>
+    <div id="memento-text" class="card" style="text-align:center;font-size:1.08rem;line-height:1.9;min-height:140px;display:flex;align-items:center;justify-content:center;"></div>
+    <div class="mt-3 text-center">
+      <button class="btn" id="memento-next">Continue</button>
+    </div>
+    <div id="memento-complete" class="hidden mt-3 text-center">
+      <button class="btn" onclick="markComplete('memento');returnToDashboard();">Return to the Citadel</button>
+    </div>
+  `;
+
+  function renderDots() {
+    const dots = document.getElementById('memento-dots');
+    dots.innerHTML = '';
+    MEMENTO_STEPS.forEach((_, i) => {
+      const d = document.createElement('div');
+      d.className = 'step-dot' + (i === stepIdx ? ' active' : i < stepIdx ? ' done' : '');
+      dots.appendChild(d);
+    });
+  }
+
+  function showStep() {
+    renderDots();
+    const textEl = document.getElementById('memento-text');
+    textEl.style.opacity = '0';
+    setTimeout(() => {
+      textEl.innerHTML = `<p>${MEMENTO_STEPS[stepIdx].text}</p>`;
+      textEl.style.opacity = '1';
+      textEl.style.transition = 'opacity 0.8s ease';
+    }, 200);
+  }
+
+  document.getElementById('memento-next').onclick = () => {
+    stepIdx++;
+    if (stepIdx >= MEMENTO_STEPS.length) {
+      document.getElementById('memento-next').style.display = 'none';
+      document.getElementById('memento-complete').classList.remove('hidden');
+      document.getElementById('memento-text').innerHTML = `<p style="color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:1.3rem;">You have remembered. Now go and live accordingly.</p>`;
+      renderDots();
+    } else {
+      showStep();
+    }
+  };
+
+  showStep();
+
+  // Breathing animation label
+  const phases = ['Breathe In', 'Hold', 'Breathe Out', 'Hold'];
+  let phaseIdx = 0;
+  setInterval(() => {
+    phaseIdx = (phaseIdx + 1) % phases.length;
+    const lbl = document.getElementById('breath-label');
+    if (lbl) lbl.textContent = phases[phaseIdx];
+  }, 2000);
+}
+
+// ======================== V. VIEW FROM ABOVE ========================
+function renderView(el) {
+  let stageIdx = 0;
+  el.innerHTML = `
+    <h2>View from Above</h2>
+    <div class="subtitle">The Cosmic Perspective</div>
+    <div class="divider"></div>
+    <p>Marcus Aurelius practiced this meditation regularly: imagine yourself rising above your immediate surroundings, higher and higher, until the whole of human activity is visible at once. The goal is not to trivialize your life, but to right-size your worries.</p>
+    <div class="step-indicator" id="view-dots"></div>
+    <div id="view-stage" class="zoom-stage"></div>
+    <div class="mt-3 text-center">
+      <button class="btn" id="view-next">Ascend</button>
+    </div>
+    <div id="view-complete" class="hidden mt-3 text-center">
+      <button class="btn" onclick="markComplete('view');returnToDashboard();">Return to the Citadel</button>
+    </div>
+  `;
+
+  function renderDots() {
+    const dots = document.getElementById('view-dots');
+    dots.innerHTML = '';
+    VIEW_STAGES.forEach((_, i) => {
+      const d = document.createElement('div');
+      d.className = 'step-dot' + (i === stageIdx ? ' active' : i < stageIdx ? ' done' : '');
+      dots.appendChild(d);
+    });
+  }
+
+  function showStage() {
+    renderDots();
+    const s = VIEW_STAGES[stageIdx];
+    const stageEl = document.getElementById('view-stage');
+    stageEl.style.opacity = '0';
+    setTimeout(() => {
+      stageEl.innerHTML = `<span class="emoji">${s.icon}</span><h3 class="mb-2">${s.title}</h3><p>${s.text}</p>`;
+      stageEl.style.opacity = '1';
+      stageEl.style.transition = 'opacity 1s ease';
+    }, 300);
+    document.getElementById('view-next').textContent = stageIdx < VIEW_STAGES.length - 1 ? (stageIdx === VIEW_STAGES.length - 2 ? 'Descend' : 'Ascend') : 'Complete';
+  }
+
+  document.getElementById('view-next').onclick = () => {
+    stageIdx++;
+    if (stageIdx >= VIEW_STAGES.length) {
+      document.getElementById('view-next').style.display = 'none';
+      document.getElementById('view-complete').classList.remove('hidden');
+    } else {
+      showStage();
+    }
+  };
+
+  showStage();
+}
+
+// ======================== VI. AMOR FATI ========================
+function renderAmor(el) {
+  const scenario = pick(AMOR_FATI_SCENARIOS);
+  const shuffled = shuffle(scenario.reframes);
+  let answered = false;
+
+  el.innerHTML = `
+    <h2>Amor Fati</h2>
+    <div class="subtitle">Love of Fate</div>
+    <div class="divider"></div>
+    <p>The Stoic does not merely endure misfortune; the Stoic embraces it. "Amor fati" is the practice of finding the hidden advantage in every setback, not through denial, but through the discipline of perspective.</p>
+    <p class="mt-2" style="color:var(--text-dim);">Read the misfortune below. Then choose the reframe that goes deepest.</p>
+    <div class="scenario-box">${scenario.misfortune}</div>
+    <p class="mt-2 mb-2" style="color:var(--gold-dim);font-family:'Cormorant Garamond',serif;letter-spacing:0.05em;">How does the Stoic reframe this?</p>
+    <div id="amor-choices"></div>
+    <div id="amor-teaching" class="hidden"></div>
+    <div id="amor-continue" class="hidden mt-3 text-center">
+      <button class="btn" onclick="markComplete('amor');returnToDashboard();">Return to the Citadel</button>
+    </div>
+  `;
+
+  const choicesEl = document.getElementById('amor-choices');
+  shuffled.forEach(c => {
+    const btn = document.createElement('button');
+    btn.className = 'choice-btn';
+    btn.textContent = c.text;
+    btn.onclick = () => {
+      if (answered) return;
+      answered = true;
+      choicesEl.querySelectorAll('.choice-btn').forEach((b, idx) => {
+        const ch = shuffled[idx];
+        if (ch.quality === 'deep') b.classList.add('correct');
+        else if (ch.quality === 'good') b.classList.add('suboptimal');
+      });
+      btn.classList.add('selected');
+      if (c.quality === 'deep' || c.quality === 'good') state.virtues.wisdom++;
+
+      const depthLabels = { deep: 'Deep Reframe', good: 'Meaningful Reframe', surface: 'Surface-Level Comfort' };
+      const teachEl = document.getElementById('amor-teaching');
+      teachEl.className = 'teaching-reveal';
+      teachEl.innerHTML = `
+        <h3>${depthLabels[c.quality]}</h3>
+        <p>${scenario.teaching}</p>
+      `;
+      document.getElementById('amor-continue').classList.remove('hidden');
+    };
+    choicesEl.appendChild(btn);
+  });
+}
+
+// ======================== VII. EVENING AUDIT ========================
+function renderEvening(el) {
+  let qIdx = 0;
+  const answers = [];
+
+  el.innerHTML = `
+    <h2>Evening Audit</h2>
+    <div class="subtitle">Seneca's Three Questions</div>
+    <div class="divider"></div>
+    <p>Each night, Seneca examined his day by three measures. This is not self-punishment. It is self-knowledge. The unexamined day is a day wasted.</p>
+    <div class="step-indicator" id="evening-dots"></div>
+    <div id="evening-question" class="mt-3"></div>
+    <div id="evening-options" class="mt-2"></div>
+    <div id="evening-summary" class="hidden"></div>
+    <div id="evening-continue" class="hidden mt-3 text-center">
+      <button class="btn" onclick="markComplete('evening');returnToDashboard();">Return to the Citadel</button>
+    </div>
+  `;
+
+  function renderDots() {
+    const dots = document.getElementById('evening-dots');
+    dots.innerHTML = '';
+    EVENING_QUESTIONS.forEach((_, i) => {
+      const d = document.createElement('div');
+      d.className = 'step-dot' + (i === qIdx ? ' active' : i < qIdx ? ' done' : '');
+      dots.appendChild(d);
+    });
+  }
+
+  function showQuestion() {
+    renderDots();
+    if (qIdx >= EVENING_QUESTIONS.length) {
+      showSummary();
+      return;
+    }
+    const q = EVENING_QUESTIONS[qIdx];
+    document.getElementById('evening-question').innerHTML = `<h3 style="color:var(--gold);">${q.question}</h3>`;
+    const optEl = document.getElementById('evening-options');
+    optEl.innerHTML = '';
+    q.options.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'reflection-option';
+      btn.textContent = opt;
+      btn.onclick = () => {
+        optEl.querySelectorAll('.reflection-option').forEach(b => b.classList.remove('picked'));
+        btn.classList.add('picked');
+        answers[qIdx] = opt;
+        setTimeout(() => { qIdx++; showQuestion(); }, 600);
+      };
+      optEl.appendChild(btn);
+    });
+  }
+
+  function showSummary() {
+    document.getElementById('evening-question').innerHTML = '';
+    document.getElementById('evening-options').innerHTML = '';
+    renderDots();
+    const sumEl = document.getElementById('evening-summary');
+    sumEl.className = 'teaching-reveal';
+    sumEl.innerHTML = `
+      <h3>Your Evening Record</h3>
+      <div class="quote-block" style="margin:16px 0;"><strong style="color:var(--gold-dim);">Virtue practiced:</strong> ${answers[0]}</div>
+      <div class="quote-block" style="margin:16px 0;"><strong style="color:var(--gold-dim);">Shortcoming acknowledged:</strong> ${answers[1]}</div>
+      <div class="quote-block" style="margin:16px 0;"><strong style="color:var(--gold-dim);">Lesson carried forward:</strong> ${answers[2]}</div>
+      <p class="mt-3">Seneca wrote: "When the light has been removed and my wife has fallen silent, aware of this habit that is now mine, I examine my entire day and go back over what I have done and said, hiding nothing from myself and passing nothing by." You have completed the evening audit. Sleep well. Tomorrow, the practice begins again.</p>
+    `;
+    document.getElementById('evening-continue').classList.remove('hidden');
+  }
+
+  showQuestion();
+}
+
+// ======================== INIT ========================
+window.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('daily-date').textContent = formatDate();
+});
+</script>
+</body>
+</html>
